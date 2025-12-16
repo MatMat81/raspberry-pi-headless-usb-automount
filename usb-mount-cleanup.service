@@ -1,0 +1,13 @@
+[Unit]
+Description=Cleanup stale USB mount units
+After=local-fs.target
+
+[Service]
+Type=oneshot
+# ExecStart mit || true damit es nicht fehlschlägt wenn nichts zu tun ist
+ExecStart=/bin/bash -c 'for unit in $(systemctl list-units "media-pi-*.mount" --no-legend --all | awk "{print \$1}"); do systemctl stop "$unit" 2>/dev/null || true; done'
+ExecStart=/bin/bash -c '/usr/bin/find /media/pi -maxdepth 1 -type d -empty -delete 2>/dev/null || true'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

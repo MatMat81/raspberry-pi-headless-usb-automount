@@ -1,0 +1,13 @@
+[udisks2 - Mount drives]
+Identity=unix-user:*
+Action=org.freedesktop.udisks2.filesystem-mount;org.freedesktop.udisks2.filesystem-mount-system
+ResultAny=yes
+ResultInactive=yes
+ResultActive=yes
+
+[udisks2 - Unmount drives]
+Identity=unix-user:*
+Action=org.freedesktop.udisks2.filesystem-unmount
+ResultAny=yes
+ResultInactive=yes
+ResultActive=yes
